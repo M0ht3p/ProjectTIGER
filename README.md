@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136498.svg)](https://doi.org/10.5281/zenodo.25136498)    [![License](https://img.shields.io/github/license/M0ht3p/ProjectTIGER)](https://github.com/M0ht3p/ProjectTIGER/blob/main/LICENSE)
+
 # Project TIGER (Transcriptomic & Immune Gut Evaluation Reproducible)
 
 Reproducible Python pipeline exploring transcriptomic and immune gene-expression differences between Crohn's disease and control samples using public datasets.
