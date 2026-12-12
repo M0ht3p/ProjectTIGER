@@ -7,19 +7,18 @@ Reproducible Python pipeline exploring transcriptomic and immune gene-expression
 - **Question:** Which genes or immune pathways differ significantly between Crohn's disease samples and non-IBD/control samples, and how well do those features separate the groups?
 
 ## Repository Structure
-- `src/config.py`: File paths, dataset ID, and analysis thresholds
-- `src/01_download_and_clean.py`: Loads raw expression/count tables, aligns sample metadata, filters noisy features, and writes cleaned tables to `data/processed/`
-- `src/02_analyze.py`: Runs group comparisons, multiple-testing correction, and saves ranked results to `results/significant_features.csv`
-- `src/03_plot_results.py`: Generates summary plots (such as PCA, volcano, and top-feature figures) in `results/`
-- `src/04_model_baseline.py`: Optional cross-validated baseline classifier (`scikit-learn`)
-- `results/`: Generated tables and figures
+* `src/config.py` — Project paths and GEO series accession (`GSE315737`).
+* `src/01_download_and_clean.py` — Extracts the raw archive, parses `<Scan_Attributes>`, `<NGS_Processing_Attributes>`, and `<Code_Summary>` (`RTS_ID,Count`), and exports `data/processed/GSE315737_sample_metadata.csv` and `data/processed/GSE315737_raw_counts.csv`.
+* `src/02_qc_and_normalize.py` — Performs basic sample QC (filtering empty samples) and computes $\log_2(\text{count} + 1)$ values saved to `data/processed/GSE315737_log2_counts.csv`.
+* `src/03_differential_expression.py` — Computes probe-level summary statistics (`mean_log2`, `std_log2`, high- vs. low-expression group comparison) and saves `results/GSE315737_top_probes.csv`.
+* `src/04_visualize.py` — Generates summary plots in `results/figures/` (`GSE315737_top15_probes
 
 ## Setup & Usage
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-
+pip install pandas numpy matplotlib
 python src/01_download_and_clean.py
-python src/02_analyze.py
-python src/03_plot_results.py
+python src/02_qc_and_normalize.py
+python src/03_differential_expression.py
+python src/04_visualize.py
