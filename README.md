@@ -1,3 +1,5 @@
+*Si vous êtes francophone ou parlez français, vous pouvez lire ce guide dans [README.fr.md](README.fr.md)*
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136498.svg)](https://doi.org/10.5281/zenodo.25136498)    [![License](https://img.shields.io/github/license/M0ht3p/ProjectTIGER)](https://github.com/M0ht3p/ProjectTIGER/blob/main/LICENSE)
 
 # Project TIGER (Transcriptomic & Immune Gut Evaluation Reproducible)
