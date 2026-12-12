@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it using the metadata from this file."
-title: "Project TIGER"
-abstract: "Reproducible Python pipeline exploring transcriptomic and immune gut gene-expression differences."
-authors:
-  - family-names: "Le Goff"
-    given-names: "Maël"
-license: "BSD-3-Clause"
-```[cite: 1]
+message: "If you use this software, please cite it as below."
+author:
+- family-names: "Le Goff"
+  given-names: "Maël"
+  orcid: "https://orcid.org/0009-0005-6164-5720"
+title: "ProjectTIGER"
+version: 1.2.4
+date-released: 2026-12-12
+url: "https://github.com/M0ht3p/ProjectTIGER"
