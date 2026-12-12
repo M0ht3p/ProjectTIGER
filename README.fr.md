@@ -1,0 +1,27 @@
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25136498.svg)](https://doi.org/10.5281/zenodo.25136498)    [![License](https://img.shields.io/github/license/M0ht3p/ProjectTIGER)](https://github.com/M0ht3p/ProjectTIGER/blob/main/LICENSE)
+
+# Project TIGER (Transcriptomic & Immune Gut Evaluation Reproducible)
+
+Pipeline Python reproductible explorant les différences d'expression génique transcriptomique et immunitaire entre des échantillons atteints de la maladie de Crohn et des échantillons témoins à partir de jeux de données publics.
+
+## Question de recherche et jeu de données
+- **Jeu de données :** GSE315737
+- **Question :** Quels gènes ou voies immunitaires diffèrent significativement entre les échantillons de maladie de Crohn et les échantillons non-MICI / témoins, et dans quelle mesure ces caractéristiques permettent-elles de séparer les groupes ?
+
+## Structure du dépôt
+* `src/config.py` — Chemins du projet et identifiant de série GEO (`GSE315737`).
+* `src/01_download_and_clean.py` — Extrait l'archive brute, analyse `<Scan_Attributes>`, `<NGS_Processing_Attributes>` et `<Code_Summary>` (`RTS_ID,Count`), puis exporte `data/processed/GSE315737_sample_metadata.csv` et `data/processed/GSE315737_raw_counts.csv`.
+* `src/02_qc_and_normalize.py` — Effectue un contrôle qualité (QC) de base des échantillons (filtrage des échantillons vides) et calcule les valeurs $\log_2(\text{count} + 1)$ enregistrées dans `data/processed/GSE315737_log2_counts.csv`.
+* `src/03_differential_expression.py` — Calcule les statistiques descriptives au niveau des sondes (`mean_log2`, `std_log2`, comparaison des groupes à expression élevée vs faible) et enregistre `results/GSE315737_top_probes.csv`.
+* `src/04_visualize.py` — Génère des graphiques récapitulatifs dans `results/figures/` (`GSE315737_top15_probes
+
+## Installation et utilisation
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pandas numpy matplotlib
+python src/01_download_and_clean.py
+python src/02_qc_and_normalize.py
+python src/03_differential_expression.py
+python src/04_visualize.py
+```
