@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project TIGER: a reproducible Python pipeline exploring transcriptomic expression patterns in Crohn's disease and non-IBD control samples using GEO dataset GSE315737.">
+  <meta name="theme-color" content="#0b1422">
+  <title>Project TIGER — Transcriptomic &amp; Immune Gut Evaluation Reproducible</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1422;
+      --bg-soft: #101d2e;
+      --panel: #14243a;
+      --panel-2: #192d45;
+      --line: rgba(176, 195, 219, .15);
+      --text: #edf2f8;
+      --muted: #a8b7c9;
+      --gold: #d7ad59;
+      --gold-light: #f0d49a;
+      --teal: #69b8ad;
+      --coral: #df8377;
+      --radius: 16px;
+      --width: 1120px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 82% 0%, rgba(35, 83, 112, .20), transparent 34rem),
+        var(--bg);
+      line-height: 1.65;
+    }
+    a { color: var(--gold-light); text-decoration: none; }
+    a:hover { color: #fff0c8; }
+    code, pre { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; }
+    code { color: var(--gold-light); }
+    .wrap { width: min(var(--width), calc(100% - 40px)); margin: 0 auto; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 17, 29, .88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 72px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); }
+    .brand-mark {
+      width: 40px; height: 40px; display: grid; place-items: center;
+      border-radius: 11px; background: var(--gold); color: #111b29;
+      font-weight: 900; font-size: 21px; letter-spacing: -.08em;
+    }
+    .brand-name { font-weight: 850; letter-spacing: .12em; font-size: .91rem; }
+    .brand-sub { display: block; color: var(--muted); font-size: .59rem; letter-spacing: .09em; }
+    nav { display: flex; gap: 22px; align-items: center; }
+    nav a { color: var(--muted); font-size: .88rem; font-weight: 600; }
+    nav a:hover { color: var(--gold-light); }
+    .menu-button {
+      display: none; border: 1px solid var(--line); color: var(--text);
+      background: var(--panel); border-radius: 9px; padding: 8px 11px;
+      font: inherit; cursor: pointer;
+    }
+    .hero { padding: 92px 0 66px; }
+    .hero-box {
+      position: relative; overflow: hidden; padding: clamp(30px, 6vw, 72px);
+      border: 1px solid rgba(215, 173, 89, .25); border-radius: 24px;
+      background:
+        radial-gradient(circle at 88% 22%, rgba(49, 103, 133, .32), transparent 23rem),
+        linear-gradient(135deg, #172d48, #101e31 60%, #111b2b);
+      box-shadow: 0 25px 80px rgba(0,0,0,.24);
+    }
+    .hero-box::after {
+      content: "T"; position: absolute; right: 5%; top: -105px;
+      color: rgba(215,173,89,.055); font-size: clamp(260px, 40vw, 490px);
+      font-weight: 900; line-height: 1; pointer-events: none;
+    }
+    .eyebrow {
+      color: var(--gold); font-size: .72rem; font-weight: 800;
+      letter-spacing: .19em; text-transform: uppercase;
+    }
+    h1 {
+      position: relative; z-index: 1; margin: 16px 0 8px;
+      font-size: clamp(3rem, 8vw, 6.3rem); line-height: .98;
+      letter-spacing: -.075em; font-weight: 900;
+    }
+    h1 span { color: var(--gold); }
+    .full-name {
+      position: relative; z-index: 1; color: #c3d0df;
+      font-size: clamp(1rem, 2.4vw, 1.42rem); font-weight: 550;
+      margin: 18px 0 20px; letter-spacing: -.02em;
+    }
+    .intro {
+      position: relative; z-index: 1; max-width: 720px;
+      color: #b6c5d6; font-size: 1.08rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 34px; position: relative; z-index: 1; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 45px; padding: 10px 18px; border-radius: 9px;
+      border: 1px solid rgba(215,173,89,.48); font-weight: 750; font-size: .9rem;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--gold); color: #172234; border-color: var(--gold); }
+    .button.secondary { color: var(--gold-light); background: rgba(255,255,255,.025); }
+    .hero-meta {
+      position: relative; z-index: 1; display: flex; flex-wrap: wrap;
+      gap: 12px 30px; border-top: 1px solid var(--line);
+      padding-top: 20px; color: var(--muted); font-size: .75rem; letter-spacing: .06em;
+    }
+    .hero-meta strong { color: var(--text); }
+    section { padding: 55px 0; }
+    .section-heading { max-width: 720px; margin-bottom: 28px; }
+    .section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.045em; margin: 7px 0 9px; }
+    .section-heading p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(25,45,69,.92), rgba(16,29,46,.92));
+      padding: 23px;
+    }
+    .card-number { color: var(--gold); font-size: .72rem; font-weight: 850; letter-spacing: .14em; }
+    .card h3 { margin: 10px 0 7px; font-size: 1.13rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .question {
+      padding: 25px 28px; border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0; background: rgba(215,173,89,.075);
+      font-size: 1.13rem; color: #e7edf5;
+    }
+    .workflow {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      counter-reset: step;
+    }
+    .step {
+      position: relative; padding: 20px; min-height: 155px;
+      border: 1px solid var(--line); border-radius: 13px; background: var(--bg-soft);
+      counter-increment: step;
+    }
+    .step::before {
+      content: "0" counter(step); color: var(--gold);
+      font-size: .72rem; font-weight: 850; letter-spacing: .12em;
+    }
+    .step h3 { font-size: 1rem; margin: 10px 0 6px; }
+    .step p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .step .file { display: inline-block; margin-top: 12px; font-size: .73rem; color: var(--gold-light); }
+    .dataset-strip {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      overflow: hidden; background: var(--line);
+    }
+    .dataset-strip > div { background: var(--panel); padding: 22px; }
+    .dataset-strip small { display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: .67rem; }
+    .dataset-strip strong { display: block; margin-top: 5px; font-size: 1.15rem; }
+    .results-note {
+      border: 1px dashed rgba(168,183,201,.35); border-radius: var(--radius);
+      padding: 25px; color: var(--muted); background: rgba(16,29,46,.55);
+    }
+    .results-note strong { color: var(--text); }
+    .code-block {
+      overflow-x: auto; padding: 22px; border-radius: 12px;
+      background: #080f19; border: 1px solid var(--line);
+      color: #d5e0ed; font-size: .85rem; line-height: 1.8;
+    }
+    .resource-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .resource {
+      padding: 17px 19px; border: 1px solid var(--line);
+      border-radius: 12px; background: var(--bg-soft);
+    }
+    .resource span { display: block; color: var(--muted); font-size: .77rem; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--muted); font-size: .82rem; }
+    footer .footer-inner { display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    @media (max-width: 780px) {
+      nav { display: none; position: absolute; left: 0; right: 0; top: 72px; padding: 18px 22px 22px; background: #0a1320; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      nav.open { display: flex; }
+      .menu-button { display: inline-block; }
+      .grid { grid-template-columns: 1fr; }
+      .workflow { grid-template-columns: repeat(2, 1fr); }
+      .dataset-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, var(--width)); }
+      .hero { padding: 35px 0 25px; }
+      .hero-box { border-radius: 17px; }
+      .workflow, .resource-list { grid-template-columns: 1fr; }
+      section { padding: 39px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+    footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 20px 42px;
+        color: var(--muted);
+        font-size: .82rem;
+        text-align: center;
+    }
+
+    footer .copyright {
+        margin: 0;
+        width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Project TIGER home">
+        <span class="brand-mark">T</span>
+        <span><span class="brand-name">PROJECT TIGER</span><span class="brand-sub">TRANSCRIPTOMIC &amp; IMMUNE GUT EVALUATION REPRODUCIBLE</span></span>
+      </a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="#about">Overview</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#results">Results</a>
+        <a href="#reproducibility">Reproducibility</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <div class="wrap hero">
+      <div class="hero-box">
+        <div class="eyebrow">Open-source bioinformatics project</div>
+        <h1>PROJECT <span>TIGER</span></h1>
+        <div class="full-name">Transcriptomic &amp; Immune Gut Evaluation Reproducible</div>
+        <p class="intro">A reproducible Python pipeline exploring transcriptomic expression patterns between Crohn's disease and non-IBD control samples using public gene-expression data.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/M0ht3p/ProjectTIGER/tree/main/src">Explore the pipeline <span aria-hidden="true">&nbsp;↘</span></a>
+          <a class="button secondary" href="https://github.com/M0ht3p/ProjectTIGER" target="_blank" rel="noopener">View GitHub repository ↗</a>
+        </div>
+        <div class="hero-meta">
+          <span>GEO SERIES&nbsp; <strong>GSE315737</strong></span>
+          <span>DOI&nbsp; <strong><a href="https://doi.org/10.5281/zenodo.25136498">10.5281/zenodo.25136498</a></strong></span>
+          <span>IMPLEMENTATION&nbsp; <strong>PYTHON</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">01 / Project overview</div>
+          <h2>Exploring the intestinal immune landscape</h2>
+          <p>Project TIGER brings together data retrieval, metadata extraction, basic quality control, log transformation, probe-level summaries and visualisation in a sequence of Python scripts.</p>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-number">01 — DATA</div>
+            <h3>Public GEO dataset</h3>
+            <p>GSE315737 is the GEO Series accession used by the pipeline. Sample metadata and raw count data are exported for downstream processing.</p>
+          </article>
+          <article class="card">
+            <div class="card-number">02 — WORKFLOW</div>
+            <h3>Python-first analysis</h3>
+            <p>Four sequential scripts handle download and cleaning, quality control and transformation, probe-level summaries, and visualisation.</p>
+          </article>
+          <article class="card">
+            <div class="card-number">03 — OUTPUTS</div>
+            <h3>Reproducible outputs</h3>
+            <p>Processed CSV files, summary tables and figures are written to predictable project directories for inspection and reuse.</p>
+          </article>
+        </div>
+        <div style="height:25px"></div>
+        <div class="section-heading">
+          <div class="eyebrow">Research question</div>
+          <h2>What differs between the groups?</h2>
+        </div>
+        <div class="question">Which transcriptomic features differ between Crohn's disease samples and non-IBD controls, and to what extent do the observed expression patterns distinguish the two groups?</div>
+        <p style="color:var(--muted);margin-top:16px">The project also provides a starting point for investigating immune-related features. Immune pathway enrichment and formal predictive assessment should only be reported once those analyses are implemented and validated.</p>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">02 / Methodology</div>
+          <h2>From GEO archive to interpretable outputs</h2>
+          <p>The current repository README describes a four-stage workflow. Each stage is implemented as a standalone Python script.</p>
+        </div>
+        <div class="dataset-strip">
+          <div><small>Dataset</small><strong>GSE315737</strong></div>
+          <div><small>Source</small><strong>NCBI GEO</strong></div>
+          <div><small>Comparison</small><strong>Crohn's vs control</strong></div>
+        </div>
+        <div style="height:18px"></div>
+        <div class="workflow">
+          <article class="step">
+            <h3>Download &amp; clean</h3>
+            <p>Extracts the raw archive and parses sample and processing attributes, including RTS_ID/count records.</p>
+            <span class="file">01_download_and_clean.py</span>
+          </article>
+          <article class="step">
+            <h3>QC &amp; transform</h3>
+            <p>Filters empty samples and computes log₂(count + 1) expression values.</p>
+            <span class="file">02_qc_and_normalize.py</span>
+          </article>
+          <article class="step">
+            <h3>Probe summaries</h3>
+            <p>Computes mean and standard deviation of log₂ expression and a high-/low-expression group comparison.</p>
+            <span class="file">03_differential_expression.py</span>
+          </article>
+          <article class="step">
+            <h3>Visualise</h3>
+            <p>Generates summary plots from the processed data and analysis outputs.</p>
+            <span class="file">04_visualize.py</span>
+          </article>
+        </div>
+        <h3 style="margin-top:30px">Transformation</h3>
+        <pre class="code-block">x_log2 = log2(count + 1)</pre>
+        <p style="color:var(--muted);font-size:.9rem">This is a log transformation of counts. It should not automatically be described as library-size normalisation or a full RNA-seq normalisation method unless additional steps are implemented.</p>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">03 / Results</div>
+          <h2>Analysis outputs</h2>
+          <p>A home for the figures and tables generated by the pipeline.</p>
+        </div>
+        <div class="results-note">
+          <strong>Figures not yet embedded</strong>
+          <p>The project description identifies <code>results/GSE315737_top_probes.csv</code> and figures under <code>results/figures/</code>, but the actual figure files and numerical results were not supplied for this first website draft.</p>
+          <p>Once available, add exported images here with a caption describing the plotted quantity, sample groups, ranking criterion and statistical thresholds.</p>
+        </div>
+        <h3 style="margin-top:28px">Current documented output</h3>
+        <pre class="code-block">results/
+├── GSE315737_top_probes.csv
+└── figures/</pre>
+        <p style="color:var(--muted);font-size:.9rem">The supplied README describes probe-level summary statistics. Probe identifiers should not be presented as gene symbols unless a probe-to-gene annotation step and its source are documented. Pathway enrichment and classifier performance should not be claimed unless those analyses are implemented.</p>
+      </div>
+    </section>
+
+    <section id="reproducibility">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">04 / Reproducibility</div>
+          <h2>Run the pipeline</h2>
+          <p>Run the scripts from the repository root, in order, using a Python environment with the required packages installed.</p>
+        </div>
+        <h3>Install dependencies</h3>
+        <pre class="code-block">python3 -m venv .venv
+source .venv/bin/activate
+pip install pandas numpy matplotlib</pre>
+        <h3 style="margin-top:25px">Execute the workflow</h3>
+        <pre class="code-block">python src/01_download_and_clean.py
+python src/02_qc_and_normalize.py
+python src/03_differential_expression.py
+python src/04_visualize.py</pre>
+        <p style="color:var(--muted);font-size:.9rem">On Windows PowerShell, activate the environment with <code>.venv\Scripts\Activate.ps1</code>. The pipeline expects to be run from the repository root unless path handling in <code>src/config.py</code> specifies otherwise.</p>
+      </div>
+    </section>
+
+    <section id="resources">
+      <div class="wrap">
+        <div class="section-heading">
+          <div class="eyebrow">05 / Resources</div>
+          <h2>Explore the project</h2>
+          <p>Data source, source code, archived project record and reuse information.</p>
+        </div>
+        <div class="resource-list">
+          <a class="resource" href="https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE315737" target="_blank" rel="noopener">
+            <strong>NCBI GEO — GSE315737 ↗</strong><span>Dataset record and sample metadata</span>
+          </a>
+          <a class="resource" href="https://github.com/M0ht3p/ProjectTIGER" target="_blank" rel="noopener">
+            <strong>GitHub repository ↗</strong><span>Source code, issues and version history</span>
+          </a>
+          <a class="resource" href="https://doi.org/10.5281/zenodo.25136498" target="_blank" rel="noopener">
+            <strong>Project DOI ↗</strong><span>Zenodo archived project record</span>
+          </a>
+          <a class="resource" href="https://github.com/M0ht3p/ProjectTIGER/blob/main/LICENSE" target="_blank" rel="noopener">
+            <strong>License ↗</strong><span>Terms for reuse and redistribution</span>
+          </a>
+        </div>
+        <p style="color:var(--muted);font-size:.88rem;margin-top:22px">For formal citation, use the citation metadata provided by the project's Zenodo record so the correct authors, version and publication date are retained.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+      <p class="copyright">
+          Copyright &copy; Maël Le Goff - Registered under ORCID iD
+          <a href="https://orcid.org/0009-0005-6164-5720" target="_blank" rel="noopener noreferrer">
+              0009-0005-6164-5720
+          </a>
+          - All rights reserved
+      </p>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const mainNav = document.getElementById("mainNav");
+    menuButton.addEventListener("click", () => {
+      const isOpen = mainNav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    mainNav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        mainNav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
+</body>
+</html>
