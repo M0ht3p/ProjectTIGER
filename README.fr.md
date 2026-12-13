@@ -13,7 +13,8 @@ Pipeline Python reproductible explorant les différences d'expression génique t
 * `src/01_download_and_clean.py` — Extrait l'archive brute, analyse `<Scan_Attributes>`, `<NGS_Processing_Attributes>` et `<Code_Summary>` (`RTS_ID,Count`), puis exporte `data/processed/GSE315737_sample_metadata.csv` et `data/processed/GSE315737_raw_counts.csv`.
 * `src/02_qc_and_normalize.py` — Effectue un contrôle qualité (QC) de base des échantillons (filtrage des échantillons vides) et calcule les valeurs $\log_2(\text{count} + 1)$ enregistrées dans `data/processed/GSE315737_log2_counts.csv`.
 * `src/03_differential_expression.py` — Calcule les statistiques descriptives au niveau des sondes (`mean_log2`, `std_log2`, comparaison des groupes à expression élevée vs faible) et enregistre `results/GSE315737_top_probes.csv`.
-* `src/04_visualize.py` — Génère des graphiques récapitulatifs dans `results/figures/` (`GSE315737_top15_probes
+* `src/04_visualize.py` — Génère des graphiques récapitulatifs dans `results/figures/` (`GSE315737_top15_probes`)
+* `src/05_annotate_probes.py` — Associe les identifiants de sondes (`RTS_ID`) à `data/annotations/Hs_R_NGS_WTA_v1.0.pkc` pour ajouter les annotations de gènes (`SystematicName`, `Accessions`, etc.) et exporte `results/GSE315737_top_probes_annotated.csv`.
 
 ## Installation et utilisation
 ```bash
