@@ -17,6 +17,8 @@ Reproducible Python pipeline exploring transcriptomic and immune gene-expression
 * `src/03_differential_expression.py` — Computes probe-level summary statistics (`mean_log2`, `std_log2`, high- vs. low-expression group comparison) and saves `results/GSE315737_top_probes.csv`.
 * `src/04_visualize.py` — Generates summary plots in `results/figures/` (`GSE315737_top15_probes`)
 * `src/05_annotate_probes.py` — Maps probe identifiers (`RTS_ID`) against `data/annotations/Hs_R_NGS_WTA_v1.0.pkc` to add gene annotations (`SystematicName`, `Accessions`, etc.) and exports `results/GSE315737_top_probes_annotated.csv`.
+* `src/06_attach_geo_metadata.py` — Fetches GEO sample titles for `GSM` accessions, parses ileum subject prefixes (`435-2`, `436-21`), segments (`CD45`, `panCK`, `SMA`, `Full ROI`), and non-ileum controls (`No Template Control`, `MsBrain_Control`, `HuPancreas_Control`), and saves `data/processed/GSE315737_sample_metadata_geo.csv`.
+* `src/07_compare_ileum_seg.py` — Compares mean `log2` probe expression between `435-2` and `436-21` within a chosen ileum segment (default `CD45`), excluding controls, and saves `results/GSE315737_<SEGMENT>_435-2_vs_436-21.csv`.
 
 ## Setup & Usage
 ```bash
@@ -27,3 +29,6 @@ python src/01_download_and_clean.py
 python src/02_qc_and_normalize.py
 python src/03_differential_expression.py
 python src/04_visualize.py
+python src/05_annotate_probes.py
+python src/06_attach_geo_metadata.py
+python src/07_compare_ileum_seg.py
