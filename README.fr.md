@@ -15,6 +15,8 @@ Pipeline Python reproductible explorant les différences d'expression génique t
 * `src/03_differential_expression.py` — Calcule les statistiques descriptives au niveau des sondes (`mean_log2`, `std_log2`, comparaison des groupes à expression élevée vs faible) et enregistre `results/GSE315737_top_probes.csv`.
 * `src/04_visualize.py` — Génère des graphiques récapitulatifs dans `results/figures/` (`GSE315737_top15_probes`)
 * `src/05_annotate_probes.py` — Associe les identifiants de sondes (`RTS_ID`) à `data/annotations/Hs_R_NGS_WTA_v1.0.pkc` pour ajouter les annotations de gènes (`SystematicName`, `Accessions`, etc.) et exporte `results/GSE315737_top_probes_annotated.csv`.
+* `src/06_attach_geo_metadata.py` — Récupère les titres d'échantillons GEO pour les identifiants `GSM`, identifie les préfixes d'iléon (`435-2`, `436-21`), les segments (`CD45`, `panCK`, `SMA`, `Full ROI`) et les contrôles hors iléon (`No Template Control`, `MsBrain_Control`, `HuPancreas_Control`), et enregistre `data/processed/GSE315737_sample_metadata_geo.csv`.
+* `src/07_compare_ileum_segment.py` — Compare l'expression moyenne en `log2` des sondes entre `435-2` et `436-21` à l'intérieur d'un même segment d'iléon (`CD45` par défaut), hors contrôles, et enregistre `results/GSE315737_<SEGMENT>_435-2_vs_436-21.csv`.
 
 ## Installation et utilisation
 ```bash
@@ -25,4 +27,7 @@ python src/01_download_and_clean.py
 python src/02_qc_and_normalize.py
 python src/03_differential_expression.py
 python src/04_visualize.py
+python src/05_annotate_probes.py
+python src/06_attach_geo_metadata.py
+python src/07_compare_ileum_seg.py
 ```
